@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Atlas — kierbica's starred repos, organized</title>
+<meta name="description" content="An organized, searchable atlas of 1,905 GitHub repositories starred by kierbica — grouped by purpose with 'use when' notes.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <div>
+        <h1>Star Atlas</h1>
+        <p class="tagline">1,905 starred repos, grouped by what they're actually for.</p>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<main>
+  <section class="toolbar" aria-label="Filters">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="search" placeholder="Search name, description, topic, language…" autocomplete="off" aria-label="Search repositories">
+        <button class="clear-btn" id="clear" title="Clear search" aria-label="Clear search">×</button>
+      </div>
+      <div class="controls">
+        <select id="language" aria-label="Filter by language"><option value="">All languages</option></select>
+        <select id="sort" aria-label="Sort repositories">
+          <option value="stars">Most starred</option>
+          <option value="recent">Recently pushed</option>
+          <option value="least">Least starred</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button data-view="table" class="active" title="Table view">▤ Table</button>
+          <button data-view="cards" title="Card view">▦ Cards</button>
+          <button data-view="grouped" title="Grouped view">▣ Grouped</button>
+        </div>
+      </div>
+    </div>
+    <div class="chips" id="chips" aria-label="Categories"></div>
+  </section>
+
+  <section class="results-head">
+    <span id="count"></span>
+    <span class="sync" id="sync"></span>
+  </section>
+
+  <section id="content" aria-live="polite"></section>
+  <div class="more-wrap"><button id="more" class="more-btn" hidden>Load more ▾</button></div>
+</main>
+
+<footer>
+  Built from <code>gh api user/starred</code> · Source data is public · <a href="https://github.com/kierbica?tab=stars" target="_blank" rel="noopener">View stars on GitHub ↗</a>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
